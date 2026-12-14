@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In | Smart Retail Billing System</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <main class="login-wrapper">
+    <section class="login-card" aria-labelledby="login-heading">
+      <div class="login-brand" style="justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+          </div>
+          <div>
+            <h1 id="login-heading" class="login-title">Smart Retail Billing</h1>
+            <p class="login-subtitle">Enterprise POS &amp; Store Management</p>
+          </div>
+        </div>
+        <button type="button" id="login-theme-toggle" class="btn btn-secondary btn-sm">Dark</button>
+      </div>
+
+      <div id="login-error" class="alert-box alert-error hidden" role="alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="email" class="form-label">Employee Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="form-control"
+            placeholder="name@smartretail.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-control"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block">
+          Sign In to Workspace
+        </button>
+      </form>
+
+      <div class="alert-box alert-info" style="margin-top: 20px; margin-bottom: 0;">
+        <strong>Demo Credentials:</strong>
+        <div style="margin-top: 4px; font-size: 12.5px;">
+          Admin: <code>admin@smartretail.com</code> / <code>Admin@123</code><br />
+          Cashier: <code>cashier@smartretail.com</code> / <code>Cashier@123</code>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./js/api.js"></script>
+  <script>
+    const loginThemeBtn = document.getElementById("login-theme-toggle");
+    function syncLoginThemeBtn() {
+      loginThemeBtn.textContent = window.srbApi.getTheme() === "dark" ? "Light" : "Dark";
+    }
+    syncLoginThemeBtn();
+    loginThemeBtn.addEventListener("click", function () {
+      window.srbApi.toggleTheme();
+      syncLoginThemeBtn();
+    });
+
+    // If already signed in with a valid token, redirect straight to role workspace
+    (async function checkExistingSession() {
+      if (!window.srbApi.getToken()) return;
+      try {
+        const res = await window.srbApi.apiRequest("/api/auth/me", {
+          skipAuthRedirect: true
+        });
+        if (res.user) {
+          window.location.href = window.srbApi.getHomeUrlForRole(res.user.role);
+        }
+      } catch {
+        window.srbApi.clearAuthSession();
+      }
+    })();
+
+    document.getElementById("login-form").addEventListener("submit", async function (event) {
+      event.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const errorBox = document.getElementById("login-error");
+      const submitBtn = document.getElementById("login-submit-btn");
+
+      if (!email || !password) {
+        errorBox.textContent = "Please enter both your employee email and password.";
+        errorBox.classList.remove("hidden");
+        return;
+      }
+
+      errorBox.classList.add("hidden");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Signing in...";
+
+      try {
+        const result = await window.srbApi.apiRequest("/api/auth/login", {
+          method: "POST",
+          skipAuthRedirect: true,
+          body: JSON.stringify({ email, password })
+        });
+
+        window.srbApi.setAuthSession(result.token, result.user);
+        window.location.href = window.srbApi.getHomeUrlForRole(result.user.role);
+      } catch (err) {
+        errorBox.textContent = err.message || "Unable to sign in.";
+        errorBox.classList.remove("hidden");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Sign In to Workspace";
+      }
+    });
+  </script>
+</body>
+</html>

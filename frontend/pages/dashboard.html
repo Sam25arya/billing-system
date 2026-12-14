@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Smart Retail Billing System</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <div class="main-area">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="page-content">
+        <div id="dashboard-alert" class="alert-box alert-info hidden" role="status"></div>
+
+        <!-- KPI Summary Row -->
+        <section class="kpi-grid" aria-label="Key Store Metrics">
+          <article class="kpi-card">
+            <div>
+              <div class="kpi-label">Today's Total Sales</div>
+              <div class="kpi-value" id="kpi-today-sales">--</div>
+              <div class="kpi-meta">Source: <code>GET /api/dashboard/stats</code></div>
+            </div>
+            <div class="kpi-icon" style="background-color: #eff6ff; color: #2563eb;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="1" x2="12" y2="23"></line>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div>
+              <div class="kpi-label">Total Invoices</div>
+              <div class="kpi-value" id="kpi-total-invoices">--</div>
+              <div class="kpi-meta">Completed bills recorded</div>
+            </div>
+            <div class="kpi-icon" style="background-color: #dcfce7; color: #16a34a;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div>
+              <div class="kpi-label">Catalog Products</div>
+              <div class="kpi-value" id="kpi-total-products">--</div>
+              <div class="kpi-meta">Active SKUs in inventory</div>
+            </div>
+            <div class="kpi-icon" style="background-color: #f1f5f9; color: #334155;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              </svg>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div>
+              <div class="kpi-label">Stock Alarms</div>
+              <div class="kpi-value" id="kpi-stock-alarms">--</div>
+              <div class="kpi-meta">Low-stock &amp; out-of-stock SKUs</div>
+            </div>
+            <div class="kpi-icon" style="background-color: #fee2e2; color: #dc2626;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </div>
+          </article>
+        </section>
+
+        <!-- Total Sales & Sales Performance Row -->
+        <section class="sales-overview-grid" aria-label="Total Sales and Sales Performance">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Total Sales</h2>
+                <p class="card-subtitle">Cumulative store sales &amp; category mix</p>
+              </div>
+            </div>
+            <div id="total-sales-gauge" class="gauge-container">
+              <div class="empty-state">Loading total sales...</div>
+            </div>
+            <div id="total-sales-categories" class="category-share-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Sales Performance</h2>
+                <p class="card-subtitle">Smooth trend with period average</p>
+              </div>
+              <div class="period-tabs" role="group" aria-label="Sales Performance Period">
+                <button type="button" class="period-tab" data-period="week">Week</button>
+                <button type="button" class="period-tab" data-period="month">Month</button>
+                <button type="button" class="period-tab active" data-period="year">Year</button>
+              </div>
+            </div>
+            <div id="sales-performance-chart" class="perf-chart-wrap">
+              <div class="empty-state">Loading sales performance...</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Revenue Analytics & Inventory Alerts -->
+        <section class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Revenue Analytics</h2>
+                <p class="card-subtitle">Daily sales trend (last 7 days)</p>
+              </div>
+              <span class="badge badge-neutral" id="revenue-status-badge">Loading...</span>
+            </div>
+            <div id="revenue-chart-container" class="empty-state" style="border: 1px dashed var(--border-color); border-radius: var(--radius-sm);">
+              Revenue bar chart will render here once <code>GET /api/dashboard/revenue</code> returns live MySQL sales totals.
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Inventory Alerts</h2>
+                <p class="card-subtitle">Items at or below minimum threshold</p>
+              </div>
+              <a href="inventory.html" class="btn btn-secondary btn-sm">Manage</a>
+            </div>
+            <div id="inventory-alerts-list" class="empty-state">
+              No stock alerts loaded yet. Connects to <code>GET /api/inventory/alerts</code>.
+            </div>
+          </div>
+        </section>
+
+        <!-- Best-Selling Products & Recent Sales Activity -->
+        <section class="dashboard-grid-equal">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Best-Selling Products</h2>
+                <p class="card-subtitle">Ranked by units sold</p>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Units Sold</th>
+                    <th>Revenue</th>
+                  </tr>
+                </thead>
+                <tbody id="best-sellers-tbody">
+                  <tr>
+                    <td colspan="4" class="empty-state">
+                      Waiting for <code>GET /api/dashboard/best-sellers</code>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Recent Sales Activity</h2>
+                <p class="card-subtitle">Latest finalized invoices</p>
+              </div>
+              <a href="billing.html" class="btn btn-secondary btn-sm">Open POS</a>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Invoice #</th>
+                    <th>Customer</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-sales-tbody">
+                  <tr>
+                    <td colspan="4" class="empty-state">
+                      Waiting for <code>GET /api/sales</code>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

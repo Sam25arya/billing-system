@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart AI Insights | Smart Retail Billing System</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <div class="main-area">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="page-content">
+        <div id="insights-alert" class="alert-box alert-error hidden" role="alert"></div>
+
+        <div class="alert-box alert-info" style="margin-bottom: 0;">
+          <strong>Transparent Intelligence Architecture:</strong> This page strictly separates
+          <strong>SQL Rule-Based Analytics</strong> (deterministic MySQL calculations) from
+          <strong>AI-Generated Insights</strong> (optional Gemini API synthesis).
+        </div>
+
+        <!-- 30-Day Rule-Based KPI Row -->
+        <section class="kpi-grid" aria-label="30-Day Retail Summary">
+          <article class="kpi-card">
+            <div>
+              <div class="kpi-label">30-Day Revenue</div>
+              <div class="kpi-value" id="insights-revenue-30d">--</div>
+              <div class="kpi-meta">SQL Rule-Based</div>
+            </div>
+          </article>
+          <article class="kpi-card">
+            <div>
+              <div class="kpi-label">30-Day Completed Bills</div>
+              <div class="kpi-value" id="insights-bills-30d">--</div>
+              <div class="kpi-meta">SQL Rule-Based</div>
+            </div>
+          </article>
+          <article class="kpi-card">
+            <div>
+              <div class="kpi-label">Average Bill Value</div>
+              <div class="kpi-value" id="insights-avg-bill-30d">--</div>
+              <div class="kpi-meta">SQL Rule-Based</div>
+            </div>
+          </article>
+          <article class="kpi-card">
+            <div>
+              <div class="kpi-label">Slow-Moving SKUs (30d)</div>
+              <div class="kpi-value" id="insights-slow-count">--</div>
+              <div class="kpi-meta">In stock with 0 units sold</div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Section 1: AI-Generated Retail Advisor (LLM) -->
+        <section class="card" aria-label="AI Retail Advisor">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">AI Inventory &amp; Merchandising Advisor</h2>
+              <p class="card-subtitle">
+                Synthesizes live sales velocity and stock thresholds into actionable restocking &amp; bundle ideas
+              </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span class="badge badge-primary">AI-Generated (Gemini API)</span>
+              <button type="button" id="generate-ai-btn" class="btn btn-primary btn-sm">
+                Generate AI Insights
+              </button>
+            </div>
+          </div>
+
+          <div id="ai-insights-output" class="empty-state" style="border: 1px dashed var(--border-color); border-radius: var(--radius-sm);">
+            Click <strong>Generate AI Insights</strong> once Phase 9 connects
+            <code>POST /api/insights/ai-recommendations</code>.
+          </div>
+        </section>
+
+        <!-- Section 2: Deterministic Rule-Based SQL Analytics -->
+        <section class="dashboard-grid-equal">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Low-Stock Reorder Priority</h2>
+                <p class="card-subtitle">Rule: <code>stock_qty &lt;= min_stock_threshold</code></p>
+              </div>
+              <span class="badge badge-neutral">SQL Rule-Based</span>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Current Stock</th>
+                    <th>Threshold</th>
+                    <th>Suggested Action</th>
+                  </tr>
+                </thead>
+                <tbody id="reorder-priority-tbody">
+                  <tr>
+                    <td colspan="4" class="empty-state">
+                      Waiting for rule-based stock analysis API (Phase 9).
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Product Demand &amp; Revenue Summary</h2>
+                <p class="card-subtitle">Rule: Aggregated <code>sale_items</code> volume &amp; margin</p>
+              </div>
+              <span class="badge badge-neutral">SQL Rule-Based</span>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Units Sold (30d)</th>
+                    <th>Gross Revenue</th>
+                    <th>Est. Profit</th>
+                  </tr>
+                </thead>
+                <tbody id="demand-summary-tbody">
+                  <tr>
+                    <td colspan="4" class="empty-state">
+                      Waiting for demand aggregation API (Phase 9).
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Slow-Moving Inventory Candidates -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Slow-Moving Inventory (0 Sales in 30 Days)</h2>
+              <p class="card-subtitle">Rule: Active SKUs with stock &gt; 0 and zero completed sales in 30 days</p>
+            </div>
+            <span class="badge badge-neutral">SQL Rule-Based</span>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Stock on Hand</th>
+                  <th>Selling Price</th>
+                </tr>
+              </thead>
+              <tbody id="slow-movers-tbody">
+                <tr>
+                  <td colspan="4" class="empty-state">Loading slow-moving SKUs...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/insights.js"></script>
+</body>
+</html>

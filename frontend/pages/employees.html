@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Management | Smart Retail Billing System</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <div class="main-area">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="page-content">
+        <div id="employees-alert" class="alert-box alert-info hidden" role="status"></div>
+
+        <!-- Toolbar -->
+        <section class="card">
+          <div class="toolbar">
+            <div class="toolbar-filters">
+              <input
+                type="text"
+                id="employee-search"
+                class="form-control"
+                style="flex: 1; min-width: 220px;"
+                placeholder="Search by employee name, code, or email..."
+              />
+              <select id="employee-role-filter" class="form-control">
+                <option value="">All Roles</option>
+                <option value="admin">Administrator</option>
+                <option value="cashier">Cashier</option>
+              </select>
+              <select id="employee-status-filter" class="form-control">
+                <option value="">All Statuses</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+            <button type="button" id="open-employee-modal-btn" class="btn btn-primary">
+              + Add Employee
+            </button>
+          </div>
+        </section>
+
+        <!-- Employee Table -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Store Staff &amp; Access Roles</h2>
+              <p class="card-subtitle">Manage administrator and cashier accounts</p>
+            </div>
+            <span class="badge badge-neutral" id="employee-count-badge">0 staff</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Full Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Position</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Last Login</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="employees-tbody">
+                <tr>
+                  <td colspan="9" class="empty-state">
+                    Waiting for <code>GET /api/employees</code> to load staff records from MySQL.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Employee Modal -->
+  <div id="employee-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="employee-modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="employee-modal-title" class="card-title">Add New Employee</h3>
+        <button type="button" id="close-employee-modal" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+
+      <form id="employee-form" novalidate>
+        <div class="modal-body">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="emp-name" class="form-label">Full Name</label>
+              <input type="text" id="emp-name" class="form-control" placeholder="e.g., Priya Sharma" required />
+            </div>
+            <div class="form-group">
+              <label for="emp-code" class="form-label">Employee Code</label>
+              <input type="text" id="emp-code" class="form-control" placeholder="e.g., EMP-101" required />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="emp-email" class="form-label">Login Email</label>
+              <input type="email" id="emp-email" class="form-control" placeholder="name@smartretail.com" required />
+            </div>
+            <div class="form-group">
+              <label for="emp-password" id="emp-password-label" class="form-label">Initial Password</label>
+              <input type="password" id="emp-password" class="form-control" placeholder="Min 6 characters" required />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="emp-phone" class="form-label">Phone Number</label>
+              <input type="tel" id="emp-phone" class="form-control" placeholder="Optional phone" />
+            </div>
+            <div class="form-group">
+              <label for="emp-position" class="form-label">Job Position</label>
+              <input type="text" id="emp-position" class="form-control" placeholder="e.g., Senior Cashier" required />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="emp-role" class="form-label">System Role</label>
+              <select id="emp-role" class="form-control" required>
+                <option value="cashier">Cashier (Billing Only)</option>
+                <option value="admin">Administrator (Full Access)</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="emp-status" class="form-label">Account Status</label>
+              <select id="emp-status" class="form-control" required>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive (Login Disabled)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancel-employee-modal" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="save-employee-btn" class="btn btn-primary">Save Employee</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/employees.js"></script>
+</body>
+</html>

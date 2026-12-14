@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security &amp; Audit | Smart Retail Billing System</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <div class="main-area">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="page-content">
+        <div id="audit-alert" class="alert-box alert-error hidden" role="alert"></div>
+
+        <!-- Audit KPI Row -->
+        <section class="kpi-grid" aria-label="Security Summary">
+          <article class="kpi-card">
+            <div>
+              <div class="kpi-label">Total Logged Events</div>
+              <div class="kpi-value" id="audit-total-events">--</div>
+              <div class="kpi-meta">All recorded actions</div>
+            </div>
+          </article>
+          <article class="kpi-card">
+            <div>
+              <div class="kpi-label">Successful Logins</div>
+              <div class="kpi-value" id="audit-login-success">--</div>
+              <div class="kpi-meta">Verified staff sessions</div>
+            </div>
+          </article>
+          <article class="kpi-card">
+            <div>
+              <div class="kpi-label">Failed Auth / Blocked</div>
+              <div class="kpi-value" id="audit-login-failed">--</div>
+              <div class="kpi-meta">Invalid logins &amp; 403 blocks</div>
+            </div>
+          </article>
+          <article class="kpi-card">
+            <div>
+              <div class="kpi-label">Inventory &amp; Sale Events</div>
+              <div class="kpi-value" id="audit-critical-changes">--</div>
+              <div class="kpi-meta">Stock &amp; checkout audits</div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Filter Toolbar -->
+        <section class="card">
+          <div class="toolbar">
+            <div class="toolbar-filters">
+              <input
+                type="text"
+                id="audit-search"
+                class="form-control"
+                style="flex: 1; min-width: 220px;"
+                placeholder="Filter by user email, action, or entity..."
+              />
+              <select id="audit-status-filter" class="form-control">
+                <option value="">All Outcomes</option>
+                <option value="success">Success</option>
+                <option value="failure">Failure / Blocked</option>
+              </select>
+              <select id="audit-action-filter" class="form-control">
+                <option value="">All Event Types</option>
+                <option value="AUTH">Authentication</option>
+                <option value="SALE">Billing &amp; Sales</option>
+                <option value="PRODUCT">Inventory Changes</option>
+                <option value="EMPLOYEE">Employee Changes</option>
+                <option value="UNAUTHORIZED">Unauthorized Blocks</option>
+              </select>
+            </div>
+            <button type="button" id="refresh-audit-btn" class="btn btn-secondary">
+              Refresh Logs
+            </button>
+          </div>
+        </section>
+
+        <!-- Audit Log Table -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Security &amp; Activity Audit Trail</h2>
+              <p class="card-subtitle">Tracks logins, unauthorized access attempts, sales, and inventory updates</p>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Actor Email</th>
+                  <th>Action</th>
+                  <th>Target Entity</th>
+                  <th>Details</th>
+                  <th>IP Address</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="audit-logs-tbody">
+                <tr>
+                  <td colspan="7" class="empty-state">
+                    Waiting for <code>GET /api/audit-logs</code> to load audit history from MySQL.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/audit.js"></script>
+</body>
+</html>
