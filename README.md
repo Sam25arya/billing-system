@@ -50,3 +50,6 @@ Enterprise-grade retail billing, inventory, employee, audit, and AI-assisted ins
 9. Smart AI insights
 10. Testing, debugging & deployment readiness
 11. Technical documentation & final demonstration
+
+<img width="5604" height="6348" alt="sam25arya-billing-system-diagram" src="https://github.com/user-attachments/assets/400eb041-47dd-4760-b2e2-ad0eb5ab5ed5" />
+
